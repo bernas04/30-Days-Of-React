@@ -1,81 +1,44 @@
 // index.js
-import React from 'react'
-import ReactDOM from 'react-dom'
-import asabenehImage from './images/asabeneh.jpg'
-
-// Fuction to show month date year
-
-const showDate = (time) => {
-  const months = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ]
-
-  const month = months[time.getMonth()].slice(0, 3)
-  const year = time.getFullYear()
-  const date = time.getDate()
-  return ` ${month} ${date}, ${year}`
-}
-
-// User Card Component
-const UserCard = ({ user: { firstName, lastName, image } }) => (
-  <div className='user-card'>
-    <img src={image} alt={firstName} />
-    <h2>
-      {firstName}
-      {lastName}
-    </h2>
-  </div>
-)
+import React from "react";
+import ReactDOM from "react-dom";
+import { countriesData } from "./data/countries.js";
 
 // A button component
 const Button = ({ text, onClick, style }) => (
   <button style={style} onClick={onClick}>
     {text}
   </button>
-)
+);
 
 // CSS styles in JavaScript Object
 const buttonStyles = {
-  backgroundColor: '#61dbfb',
+  backgroundColor: "#61dbfb",
   padding: 10,
-  border: 'none',
+  border: "none",
   borderRadius: 5,
   margin: 3,
-  cursor: 'pointer',
+  cursor: "pointer",
   fontSize: 18,
-  color: 'white',
-}
+  color: "white",
+};
 
 // class based component
 class Header extends React.Component {
   constructor(props) {
-    super(props)
-    // the code inside the constructor run before any other code
+    super(props);
   }
   render() {
-    console.log(this.props.data)
     const {
       welcome,
       title,
       subtitle,
       author: { firstName, lastName },
       date,
-    } = this.props.data
+    } = this.props.data;
 
     return (
       <header style={this.props.styles}>
-        <div className='header-wrapper'>
+        <div className="header-wrapper">
           <h1>{welcome}</h1>
           <h2>{title}</h2>
           <h3>{subtitle}</h3>
@@ -85,73 +48,93 @@ class Header extends React.Component {
           <small>{date}</small>
         </div>
       </header>
-    )
+    );
   }
 }
 
-const Count = ({ count, addOne, minusOne }) => (
-  <div>
-    <h1>{count} </h1>
-    <div>
-      <Button text='+1' onClick={addOne} style={buttonStyles} />
-      <Button text='-1' onClick={minusOne} style={buttonStyles} />
-    </div>
-  </div>
-)
-
-// TechList Component
-// class base component
-class TechList extends React.Component {
-  constructor(props) {
-    super(props)
-  }
-  render() {
-    const { techs } = this.props
-    const techsFormatted = techs.map((tech) => <li key={tech}>{tech}</li>)
-    return techsFormatted
-  }
-}
-
-// Main Component
-// Class Component
 class Main extends React.Component {
   constructor(props) {
-    super(props)
+    super(props);
   }
   render() {
-    const {
-      techs,
-      user,
-      greetPeople,
-      handleTime,
-      changeBackground,
-      count,
-      addOne,
-      minusOne,
-    } = this.props
-    return (
-      <main>
-        <div className='main-wrapper'>
-          <p>Prerequisite to get started react.js:</p>
-          <ul>
-            <TechList techs={techs} />
-          </ul>
-          <UserCard user={user} />
-          <Button
-            text='Greet People'
-            onClick={greetPeople}
-            style={buttonStyles}
-          />
-          <Button text='Show Time' onClick={handleTime} style={buttonStyles} />
-          <Button
-            text='Change Background'
-            onClick={changeBackground}
-            style={buttonStyles}
-          />
-          <Count count={count} addOne={addOne} minusOne={minusOne} />
-        </div>
-      </main>
-    )
+    const { styles, onClick, countryInfo } = this.props;
+
+    if (countryInfo === null) {
+      return (
+        <main style={styles}>
+          <div style={{ textAlign: "center" }} className="main-wrapper">
+            <div
+              style={{
+                backgroundColor: "#ffffff",
+                borderRadius: "10px",
+                boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
+                padding: "20px",
+                margin: "20px auto",
+                maxWidth: "350px",
+                textAlign: "center",
+              }}
+            >
+              <h2 style={{ fontSize: "50" }}>No country selected!</h2>
+            </div>
+            <Button
+              text={"Select Country"}
+              onClick={onClick}
+              style={buttonStyles}
+            />
+          </div>
+        </main>
+      );
+    } else {
+      const { flagImage, name, capital, language, population, currency } =
+        countryInfo;
+
+      let languageFormatted;
+      if (language.length > 1) {
+        languageFormatted = language.join(", ");
+      }
+      return (
+        <main style={styles}>
+          <div style={{ textAlign: "center" }} className="main-wrapper">
+            <div
+              style={{
+                backgroundColor: "#ffffff",
+                borderRadius: "10px",
+                boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
+                padding: "20px",
+                margin: "20px auto",
+                maxWidth: "350px",
+                textAlign: "center",
+              }}
+            >
+              {/*  
+                <img src={flagImage} alt="Country flag" />
+              */}
+              <h2 style={{ fontSize: "50" }}>{name}</h2>
+              <div style={{ textAlign: "left", padding: 20 }}>
+                <p>
+                  <strong>Capital:</strong> {capital}
+                </p>
+                <p>
+                  <strong>Language:</strong>{" "}
+                  {language.length > 1 ? languageFormatted : language}
+                </p>
+                <p>
+                  <strong>Population:</strong> {population.toString()}
+                </p>
+                <p>
+                  <strong>Currency:</strong> {currency}
+                </p>
+              </div>
+            </div>
+            <Button
+              text={"Select Country"}
+              onClick={onClick}
+              style={buttonStyles}
+            />
+          </div>
+        </main>
+      );
+    }
   }
 }
 
@@ -159,16 +142,16 @@ class Main extends React.Component {
 // Class component
 class Footer extends React.Component {
   constructor(props) {
-    super(props)
+    super(props);
   }
   render() {
     return (
       <footer>
-        <div className='footer-wrapper'>
+        <div className="footer-wrapper">
           <p>Copyright {this.props.date.getFullYear()}</p>
         </div>
       </footer>
-    )
+    );
   }
 }
 
@@ -176,81 +159,52 @@ class App extends React.Component {
   state = {
     count: 0,
     styles: {
-      backgroundColor: '',
-      color: '',
+      backgroundColor: "",
+      color: "",
     },
-  }
-  showDate = (time) => {
-    const months = [
-      'January',
-      'February',
-      'March',
-      'April',
-      'May',
-      'June',
-      'July',
-      'August',
-      'September',
-      'October',
-      'November',
-      'December',
-    ]
+    country: null,
+  };
 
-    const month = months[time.getMonth()].slice(0, 3)
-    const year = time.getFullYear()
-    const date = time.getDate()
-    return ` ${month} ${date}, ${year}`
-  }
-  addOne = () => {
-    this.setState({ count: this.state.count + 1 })
-  }
-
-  // method which subtract one to the state
-  minusOne = () => {
-    this.setState({ count: this.state.count - 1 })
-  }
-  handleTime = () => {
-    alert(this.showDate(new Date()))
-  }
-  greetPeople = () => {
-    alert('Welcome to 30 Days Of React Challenge, 2020')
-  }
-  changeBackground = () => {}
+  changeCountry = () => {
+    const selectedCountry =
+      countriesData[Math.floor(Math.random() * countriesData.length)];
+    this.setState({
+      country: {
+        name: selectedCountry.name,
+        flagImage: selectedCountry.flag,
+        capital: selectedCountry.capital,
+        language: selectedCountry.languages,
+        population: selectedCountry.population,
+        currency: selectedCountry.currency,
+      },
+    });
+  };
   render() {
     const data = {
-      welcome: 'Welcome to 30 Days Of React',
-      title: 'Getting Started React',
-      subtitle: 'JavaScript Library',
+      welcome: "Welcome to 30 Days Of React",
+      title: "Getting Started React",
+      subtitle: "JavaScript Library",
       author: {
-        firstName: 'Asabeneh',
-        lastName: 'Yetayeh',
+        firstName: "Asabeneh",
+        lastName: "Yetayeh",
       },
-      date: 'Oct 7, 2020',
-    }
-    const techs = ['HTML', 'CSS', 'JavaScript']
-    const date = new Date()
-    // copying the author from data object to user variable using spread operator
-    const user = { ...data.author, image: asabenehImage }
+      date: "Oct 7, 2020",
+    };
 
     return (
-      <div className='app'>
+      <div style={this.state.styles} className="app">
         {this.state.backgroundColor}
-        <Header data={data} />
+        <Header styles={this.state.styles} data={data} />
         <Main
-          user={user}
-          techs={techs}
-          handleTime={this.handleTime}
-          greetPeople={this.greetPeople}
-          changeBackground={this.changeBackground}
-          addOne={this.addOne}
-          minusOne={this.minusOne}
-          count={this.state.count}
+          countryInfo={this.state.country}
+          styles={this.state.styles}
+          onClick={this.changeCountry}
         />
         <Footer date={new Date()} />
       </div>
-    )
+    );
   }
 }
 
-const rootElement = document.getElementById('root')
-ReactDOM.render(<App />, rootElement)
+const rootElement = document.getElementById("root");
+ReactDOM.render(<App />, rootElement);
